@@ -3,9 +3,15 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 export async function updateSession(request: NextRequest) {
   // Check if Supabase credentials are configured
+  const { pathname } = request.nextUrl
+  const isSetupPage = pathname === '/setup'
+  const isApiRoute = pathname.startsWith('/api')
+
   if (
     process.env.NEXT_PUBLIC_MOCK_AUTH !== 'true' &&
-    (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
+    (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) &&
+    !isSetupPage &&
+    !isApiRoute
   ) {
     // Redirect to setup page if credentials are missing
     const url = request.nextUrl.clone()
