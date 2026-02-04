@@ -7,6 +7,10 @@ export async function updateSession(request: NextRequest) {
   const isSetupPage = pathname === '/setup'
   const isApiRoute = pathname.startsWith('/api')
 
+  console.log('NEXT_PUBLIC_SUPABASE_URL:', process.env.NEXT_PUBLIC_SUPABASE_URL)
+  console.log('NEXT_PUBLIC_SUPABASE_ANON_KEY:', process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? 'present' : 'missing')
+  console.log('NEXT_PUBLIC_MOCK_AUTH:', process.env.NEXT_PUBLIC_MOCK_AUTH)
+
   if (
     process.env.NEXT_PUBLIC_MOCK_AUTH !== 'true' &&
     (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) &&
