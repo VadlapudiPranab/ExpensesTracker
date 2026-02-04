@@ -1,0 +1,11 @@
+﻿components/dashboard/expense-charts.tsx(46,42): error TS7006: Parameter 'acc' implicitly has an 'any' type.
+components/dashboard/expense-charts.tsx(46,47): error TS7006: Parameter 'e' implicitly has an 'any' type.
+components/dashboard/expense-charts.tsx(84,42): error TS7006: Parameter 'acc' implicitly has an 'any' type.
+components/dashboard/expense-charts.tsx(84,47): error TS7006: Parameter 'e' implicitly has an 'any' type.
+components/dashboard/expense-charts.tsx(116,42): error TS7006: Parameter 'acc' implicitly has an 'any' type.
+components/dashboard/expense-charts.tsx(116,47): error TS7006: Parameter 'e' implicitly has an 'any' type.
+components/dashboard/expense-charts.tsx(193,50): error TS2339: Property 'toFixed' does not exist on type 'ValueType'.
+  Property 'toFixed' does not exist on type 'string'.
+components/dashboard/expense-charts.tsx(256,50): error TS2339: Property 'toFixed' does not exist on type 'ValueType'.
+  Property 'toFixed' does not exist on type 'string'.
+components/dashboard/expense-form.tsx(195,49): error TS2339: Property 'id' does not exist on type '{ name: string; icon: string; color: string; }'.

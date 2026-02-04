@@ -43,7 +43,7 @@ export const MonthlyTotal = () => {
           .gte('date', monthStart)
 
         if (error) throw error
-        const sum = (data || []).reduce((acc, e) => acc + e.amount, 0)
+        const sum = (data || []).reduce((acc: number, e: { amount: number }) => acc + e.amount, 0)
         setTotal(sum)
       } catch (err) {
         console.error('Error fetching monthly total:', err)
@@ -81,7 +81,7 @@ export const WeeklyTotal = () => {
           .gte('date', weekStart)
 
         if (error) throw error
-        const sum = (data || []).reduce((acc, e) => acc + e.amount, 0)
+        const sum = (data || []).reduce((acc: number, e: { amount: number }) => acc + e.amount, 0)
         setTotal(sum)
       } catch (err) {
         console.error('Error fetching weekly total:', err)
@@ -113,7 +113,7 @@ export const AllTimeTotal = () => {
           .eq('user_id', user.id)
 
         if (error) throw error
-        const sum = (data || []).reduce((acc, e) => acc + e.amount, 0)
+        const sum = (data || []).reduce((acc: number, e: { amount: number }) => acc + e.amount, 0)
         setTotal(sum)
       } catch (err) {
         console.error('Error fetching all-time total:', err)
@@ -190,7 +190,7 @@ export const CategoryPie = () => {
             />
           ))}
         </Pie>
-        <Tooltip formatter={(value) => `$${value.toFixed(2)}`} />
+        <Tooltip formatter={(value) => `$${Number(value).toFixed(2)}`} />
       </PieChart>
     </ResponsiveContainer>
   )
@@ -253,7 +253,7 @@ export const MonthlyTrend = () => {
         <CartesianGrid strokeDasharray="3 3" />
         <XAxis dataKey="date" />
         <YAxis />
-        <Tooltip formatter={(value) => `$${value.toFixed(2)}`} />
+        <Tooltip formatter={(value) => `$${Number(value).toFixed(2)}`} />
         <Legend />
         <Line
           type="monotone"

@@ -31,7 +31,7 @@ export default function ExpenseForm({
     description: '',
     date: new Date().toISOString().split('T')[0],
   })
-  const [categories, setCategories] = useState(DEFAULT_CATEGORIES)
+  const [categories, setCategories] = useState<any[]>(DEFAULT_CATEGORIES)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
